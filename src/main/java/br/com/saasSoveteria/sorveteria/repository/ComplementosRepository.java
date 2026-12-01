@@ -13,5 +13,7 @@ public interface ComplementosRepository extends JpaRepository<Complemento, Long>
     Optional<Complemento>findByIdAndLojaId(Long id,Long lojaId);
 
     boolean existsByLojaIdAndNomeIgnoreCase(Long lojaId, String nome);
-    boolean existsByLojaIdAndNomeIgnoreCaseAndIdNot(Long lojaId, Long id);
+    boolean existsByLojaIdAndNomeIgnoreCaseAndIdNot(Long lojaId, String nome, Long id);
+
+
 }

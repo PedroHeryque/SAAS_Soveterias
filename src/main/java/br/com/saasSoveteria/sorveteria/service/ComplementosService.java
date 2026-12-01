@@ -3,12 +3,12 @@ package br.com.saasSoveteria.sorveteria.service;
 import br.com.saasSoveteria.sorveteria.exception.RecursoNaoEncontradoException;
 import br.com.saasSoveteria.sorveteria.exception.RegraDeNegocioException;
 import br.com.saasSoveteria.sorveteria.model.Complemento;
-import br.com.saasSoveteria.sorveteria.model.Loja;
+import org.springframework.stereotype.Service;
 import br.com.saasSoveteria.sorveteria.repository.ComplementosRepository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-
+@Service
 public class ComplementosService {
 
     private static final int MAX_NOME = 60;
@@ -31,12 +31,46 @@ public class ComplementosService {
     }
 
     @Transactional
-    public Complemento criar(String nome, Long lojaId) {
+    public Complemento criar(Long lojaId, String nome) {
         String limpo = validarNome(nome);
         if (complementosRepository.existsByLojaIdAndNomeIgnoreCase(lojaId, limpo)) {
             throw new RegraDeNegocioException("Já existe um complemento com esse nome.");
         }
         return complementosRepository.save(new Complemento(lojaId, limpo));
+    }
+    @Transactional
+    public Complemento desativar(Long id, Long lojaId){
+        Complemento complemento = buscar(id, lojaId);
+        complemento.setAtivo(false);
+        return complemento;
+    }
+    @Transactional
+    public Complemento reativar(Long id , Long lojaId){
+        Complemento complemento = buscar(id,lojaId);
+        complemento.setAtivo(true);
+        return complemento;
+    }
+    @Transactional
+    public Complemento esgotar(Long id, Long lojaId){
+        Complemento complemento = buscar(id, lojaId);
+        complemento.setDisponivel(false);
+        return complemento;
+    }
+    @Transactional
+    public Complemento disponibilizar(Long id, Long lojaId){
+        Complemento complemento = buscar(id, lojaId);
+        complemento.setDisponivel(true);
+        return complemento;
+    }
+    @Transactional
+    public Complemento renomear(Long id, Long lojaId, String nome) {
+        Complemento complemento = buscar(id, lojaId);
+        String limpo = validarNome(nome);
+        if (complementosRepository.existsByLojaIdAndNomeIgnoreCaseAndIdNot(lojaId, limpo, id)) {
+            throw new RegraDeNegocioException("Já existe um complemento com esse nome.");
+        }
+        complemento.setNome(limpo);
+        return complemento;
     }
 
     private String validarNome(String nome) {
