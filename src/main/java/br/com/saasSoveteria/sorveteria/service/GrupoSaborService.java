@@ -1,11 +1,19 @@
 package br.com.saasSoveteria.sorveteria.service;
 
+import br.com.saasSoveteria.sorveteria.dto.GrupoSaborRequest;
+import br.com.saasSoveteria.sorveteria.dto.GrupoSaborResponse;
 import br.com.saasSoveteria.sorveteria.exception.RecursoNaoEncontradoException;
 import br.com.saasSoveteria.sorveteria.exception.RegraDeNegocioException;
 import br.com.saasSoveteria.sorveteria.model.GrupoSabor;
+import br.com.saasSoveteria.sorveteria.model.Loja;
 import br.com.saasSoveteria.sorveteria.repository.GrupoSaborRepository;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import javax.sound.midi.MidiMessage;
 import java.math.BigDecimal;

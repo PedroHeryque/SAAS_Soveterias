@@ -2,6 +2,8 @@ package br.com.saasSoveteria.sorveteria.controller;
 
 import java.util.List;
 
+import br.com.saasSoveteria.sorveteria.dto.GrupoSaborAcrescimoRequest;
+import br.com.saasSoveteria.sorveteria.dto.GrupoSaborNomeRequest;
 import br.com.saasSoveteria.sorveteria.dto.GrupoSaborRequest;
 import br.com.saasSoveteria.sorveteria.dto.GrupoSaborResponse;
 import br.com.saasSoveteria.sorveteria.service.GrupoSaborService;
@@ -48,5 +50,18 @@ public class GrupoSaborControllers {
         return GrupoSaborResponse.de(grupoSaborService.reativar(lojaId, id));
 
     }
+    @PatchMapping("/{id}/renomear")
+    public GrupoSaborResponse renomear(@RequestHeader("X-Loja-Id") Long lojaId,
+                                       @PathVariable Long id,
+                                       @Valid @RequestBody GrupoSaborNomeRequest grupoSaborNomeRequest){
+        return GrupoSaborResponse.de(grupoSaborService.renomear(id, lojaId, grupoSaborNomeRequest.nome()));
+    }
+    @PatchMapping("/{id}/acrescimo")
+    public GrupoSaborResponse acrescimo(@RequestHeader("X-Loja-Id") Long lojaId,
+                                        @PathVariable Long id,
+                                        @Valid @RequestBody GrupoSaborAcrescimoRequest grupoSaborAcrescimoRequest){
+        return GrupoSaborResponse.de(grupoSaborService.alterarAcrescimo(id,lojaId, grupoSaborAcrescimoRequest.acrescimo()));
+    }
+
 }
 
