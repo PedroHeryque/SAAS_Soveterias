@@ -7,13 +7,7 @@ import br.com.saasSoveteria.sorveteria.dto.GrupoSaborResponse;
 import br.com.saasSoveteria.sorveteria.service.GrupoSaborService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/grupos-sabor")
@@ -38,4 +32,21 @@ public class GrupoSaborControllers {
         return GrupoSaborResponse.de(
                 grupoSaborService.criar(lojaId, request.nome(), request.acrescimo()));
     }
+    @GetMapping("/{id}")
+    public GrupoSaborResponse buscar(@RequestHeader("X-Loja-Id")Long lojaId,
+                                     @PathVariable long id) {
+        return GrupoSaborResponse.de(grupoSaborService.buscar(lojaId, id));
+    }
+    @PatchMapping("/{id}/desativar")
+    public GrupoSaborResponse desativar(@RequestHeader("X-Loja-Id" ) Long lojaId,
+                                        @PathVariable Long id){
+        return GrupoSaborResponse.de(grupoSaborService.desativar(lojaId, id));
+    }
+    @PatchMapping("/{id}/reativar")
+    public GrupoSaborResponse reativar(@RequestHeader("X-Loja-Id") Long lojaId,
+                                       @PathVariable Long id){
+        return GrupoSaborResponse.de(grupoSaborService.reativar(lojaId, id));
+
+    }
 }
+
